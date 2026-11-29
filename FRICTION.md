@@ -227,10 +227,11 @@ its `for`.
 - **`Volatile` can't be a static** (by design, docs/40: not `Sync`): each
   driver has a function per register that runs `unsafe { Volatile::at(..) }`
   with its `SAFETY` comment, which is fine.
-- **clang's warnings on T's C** (small gap): when the C compile fails
-  (as for the first entry), clang also writes hundreds of
+- **clang's warnings on T's C** (fixed in t 0.113.0): when the C compile
+  fails (as for the first entry), clang also writes hundreds of
   `-Wparentheses-equality` warnings for `if ((_1.tag == 0))`, which bury
-  the error.
+  the error. The C no longer doubles the parentheses, and `t` now prefers
+  clang when `$CC` isn't set.
 
 ## What worked
 
