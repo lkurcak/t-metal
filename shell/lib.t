@@ -8,7 +8,7 @@
 //! index, the checker can't prove is in range, and CI denies warnings.
 #![warn(implicit_panics)]
 
-use alloc::list::List;
+use alloc::heap::Heap;
 use alloc::string::String;
 use core::fmt::Write;
 use hashmap::Map;
@@ -158,12 +158,12 @@ impl Shell {
         if self.values.is_empty() {
             return out.line("no keys");
         }
-        let mut keys = List::new();
+        let mut keys = Heap::new();
         for (key, _) in self.values.iter() {
-            keys.push(key);
+            keys.push(key, ());
         }
-        for key in heap::Heap::from_list(keys).into_sorted().iter() {
-            out.line(*key)?;
+        while let Some((key, ())) = keys.pop() {
+            out.line(key)?;
         }
         Ok(())
     }
